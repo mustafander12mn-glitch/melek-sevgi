@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Melek'e Özel</title>
+  <style>
+    /* Genel stil */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffc0cb;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 60px 10px 20px;
+      color: #fff;
+      font-size: 6vw; /* Dinamik font */
+      text-shadow: 2px 2px #ff69b4;
+      line-height: 1.2;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 20px 10px 30px;
+    }
+
+    button {
+      font-size: 5vw;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: #ff69b4;
+      color: white;
+      transition: background-color 0.3s ease;
+      flex: 1 1 40%;
+      max-width: 200px;
+      min-width: 120px;
+      box-shadow: 0 4px 8px rgba(255, 105, 180, 0.4);
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #ff1493;
+    }
+
+    .message {
+      text-align: center;
+      font-size: 5vw;
+      color: white;
+      margin: 20px 15px 40px;
+      display: none;
+      line-height: 1.2;
+      text-shadow: 1px 1px 3px #d1458a;
+    }
+
+    .flying-letter {
+      position: fixed;
+      font-size: 6vw;
+      color: rgba(255, 255, 255, 0.3);
+      animation: float 10s linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(110vh) translateX(0);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    .background-text {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 6vw;
+      color: white;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #ff69b4;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    #loveMessage {
+      text-align: center;
+      font-size: 5vw;
+      color: white;
+      margin: 30px 15px 40px;
+      user-select: none;
+    }
+
+    #loveMeter {
+      text-align: center;
+      margin: 20px 15px 40px;
+      user-select: none;
+    }
+
+    #heartGrow {
+      font-size: 7vw;
+      transition: font-size 0.2s;
+      user-select: none;
+    }
+
+    /* Kalp yağmuru animasyonu için */
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Beni seviyor musun Melek?</h1>
+
+  <div class="button-container">
+    <button id="yesBtn">Evet 💖</button>
+    <button id="noBtn">Hayır 🙈</button>
+  </div>
+
+  <div class="message" id="message">Ben de seni çok seviyorum Melek! 💘</div>
+
+  <div id="loveMessage"></div>
+
+  <div id="loveMeter">
+    <div style="font-size:5vw; color:white;">Sana olan sevgim:</div>
+    <div id="heartGrow">❤️</div>
+  </div>
+
+  <button onclick="showSurprise()" style="display:block; margin: 0 auto 40px; max-width: 200px; min-width: 140px;">🎁 Sürpriz Mesaj</button>
+
+  <div class="background-text">melek ❤️ enver</div>
+
+  <!-- Kalp Yağmuru -->
+  <script>
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.innerText = '💖';
+      heart.style.position = 'fixed';
+      heart.style.top = '-20px';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 12 + 8) + 'vw';
+      heart.style.animation = 'fall 4s linear';
+      heart.style.opacity = 0.8;
+      document.body.appendChild(heart);
+      heart.addEventListener('animationend', () => heart.remove());
+    }, 300);
+  </script>
+
+  <!-- Butonlar ve animasyonlar -->
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+
+    noBtn.addEventListener('click', () => {
+      noBtn.innerText = "Evet 💖";
+      message.style.display = 'block';
+    });
+
+    // Uçuşan harfler
+    function createFlyingLetter() {
+      const letter = document.createElement('div');
+      letter.classList.add('flying-letter');
+      letter.textContent = Math.random() < 0.5 ? 'M' : 'E';
+      letter.style.left = Math.random() * 100 + 'vw';
+      letter.style.top = '100vh';
+      letter.style.fontSize = (6 + Math.random() * 6) + 'vw';
+      letter.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(letter);
+      setTimeout(() => letter.remove(), 10000);
+    }
+    setInterval(createFlyingLetter, 500);
+
+    // Sevgi mesajları döngüsü
+    const messages = [
+      "Sen benim meleğimsin 💫",
+      "Her şey senin gülüşünle güzel 💕",
+      "Kalbim seninle atıyor ❤️",
+      "Sonsuza kadar Enver & Melek 💍",
+      "Seninle her gün bir mucize 🌟"
+    ];
+    let msgIndex = 0;
+    setInterval(() => {
+      document.getElementById('loveMessage').innerText = messages[msgIndex];
+      msgIndex = (msgIndex + 1) % messages.length;
+    }, 3000);
+
+    // Kalp büyüme animasyonu
+    let heartSize = 7; // vw
+    setInterval(() => {
+      heartSize += 0.2;
+      if (heartSize > 20) heartSize = 7;
+      document.getElementById('heartGrow').style.fontSize = heartSize + 'vw';
+    }, 150);
+
+    // Sürpriz mesaj
+    function showSurprise() {
+      const surprises = [
+        "Birlikte geçireceğimiz güzel günler için sabırsızlanıyorum 💑",
+        "Gözlerin her şeyi unutturuyor 💖",
+        "Seninle her şey mümkün gibi geliyor 🌈",
+        "Melek gibi bir sevgilim olduğu için çok şanslıyım 😇"
+      ];
+      alert(surprises[Math.floor(Math.random() * surprises.length)]);
+    }
+  </script>
+
+</body>
+</html>
